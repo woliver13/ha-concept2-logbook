@@ -1,0 +1,23 @@
+# Concept2 Logbook: last workout card, without custom cards
+#
+# The same card as last-workout-card.yaml, with built-in cards only.
+# The last workout duration shows in the sensor's unit (seconds by default).
+# To change the unit, open the sensor → Settings → Unit of measurement.
+# The entity IDs are the defaults for a new install. If you renamed the
+# Concept2 Logbook device, use your own IDs instead (see Settings → Devices &
+# services → Concept2 Logbook → Entities).
+#
+# Paste this into a dashboard card's code editor.
+type: entities
+title: Concept2 Logbook
+entities:
+  - entity: sensor.concept2_logbook_days_since_last_workout
+    name: Days since last workout
+  - entity: sensor.concept2_logbook_last_workout_date
+    name: Last workout date
+  - entity: sensor.concept2_logbook_last_workout_distance
+    name: Last workout distance
+  - entity: sensor.concept2_logbook_last_workout_duration
+    name: Last workout duration
+  - entity: button.concept2_logbook_refresh
+    name: Refresh
