@@ -82,6 +82,24 @@ their last-known values in the meantime.
 For deeper troubleshooting, use **Settings → Devices & Services → Concept2 Logbook → Download
 Diagnostics** — your token is redacted from the output.
 
+## Example dashboard cards
+
+[`examples/dashboards/glance-card.yaml`](examples/dashboards/glance-card.yaml) is made for a
+phone. It shows two large tiles, days since your last workout and your last distance, and a nudge
+that appears after more than 3 days without a row. It uses built-in cards only.
+
+[`examples/dashboards/last-workout-card.yaml`](examples/dashboards/last-workout-card.yaml) is an
+entities card that shows your last workout and a Refresh button. It needs
+[button-card](https://github.com/custom-cards/button-card) (install it through **HACS →
+Frontend**), which it uses only to show the last workout duration as h:mm:ss.s. Without
+button-card, use
+[`examples/dashboards/last-workout-card-no-custom.yaml`](examples/dashboards/last-workout-card-no-custom.yaml),
+which shows the duration in the sensor's unit.
+
+To use a card, paste the YAML into a dashboard card's code editor. The cards use the entity
+IDs of a new install (`sensor.concept2_logbook_…`). If you renamed the Concept2 Logbook device or
+its entities, change the IDs in the YAML to your own.
+
 ## Out of scope
 
 This integration exposes data; it does not decide when to alert you. If you want a "you haven't

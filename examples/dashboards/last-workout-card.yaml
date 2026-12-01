@@ -1,0 +1,55 @@
+# Concept2 Logbook: last workout card
+#
+# An entities card that shows your last workout and a Refresh button.
+# The entity IDs are the defaults for a new install. If you renamed the
+# Concept2 Logbook device, use your own IDs instead (see Settings → Devices &
+# services → Concept2 Logbook → Entities).
+#
+# Needs button-card (https://github.com/custom-cards/button-card), installed
+# through HACS → Frontend. It is used only to show the last workout duration
+# as h:mm:ss.s. Without button-card, use last-workout-card-no-custom.yaml.
+#
+# Paste this into a dashboard card's code editor.
+type: entities
+title: Concept2 Logbook
+entities:
+  - entity: sensor.concept2_logbook_days_since_last_workout
+    name: Days since last workout
+  - entity: sensor.concept2_logbook_last_workout_date
+    name: Last workout date
+  - entity: sensor.concept2_logbook_last_workout_distance
+    name: Last workout distance
+  - type: custom:button-card
+    entity: sensor.concept2_logbook_last_workout_duration
+    name: Last workout duration
+    show_state: true
+    state_display: >-
+      [[[ const v = Number(entity.state); if (!Number.isFinite(v)) return
+      entity.state; const d = Math.round(v * 10); const h = Math.floor(d /
+      36000); const m = String(Math.floor(d % 36000 / 600)).padStart(2, '0');
+      const s = ((d % 600) / 10).toFixed(1).padStart(4, '0'); return
+      `${h}:${m}:${s}`; ]]]
+    tap_action:
+      action: more-info
+    styles:
+      card:
+        - padding: 0
+        - height: 40px
+        - background: none
+        - border: none
+        - box-shadow: none
+      grid:
+        - grid-template-areas: '"i n s"'
+        - grid-template-columns: 40px 1fr auto
+        - column-gap: 16px
+      icon:
+        - width: 24px
+        - color: var(--state-icon-color)
+      name:
+        - justify-self: start
+        - font-size: var(--ha-font-size-m, 14px)
+      state:
+        - justify-self: end
+        - font-size: var(--ha-font-size-m, 14px)
+  - entity: button.concept2_logbook_refresh
+    name: Refresh
