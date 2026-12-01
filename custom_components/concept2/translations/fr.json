@@ -16,7 +16,7 @@
       }
     },
     "error": {
-      "invalid_auth": "Jeton d'accès invalide ou expiré.",
+      "invalid_auth": "Jeton d'accès non valide ou expiré.",
       "cannot_connect": "Impossible de se connecter à l'API Concept2 Logbook.",
       "unknown": "Erreur inattendue.",
       "wrong_account": "Ce jeton appartient à un autre compte Concept2."
@@ -75,7 +75,7 @@
       }
     },
     "error": {
-      "invalid_auth": "Jeton d'accès invalide ou expiré.",
+      "invalid_auth": "Jeton d'accès non valide ou expiré.",
       "cannot_connect": "Impossible de se connecter à l'API Concept2 Logbook.",
       "unknown": "Erreur inattendue.",
       "wrong_account": "Ce jeton appartient à un autre compte Concept2."

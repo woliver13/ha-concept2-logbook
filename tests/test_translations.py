@@ -6,6 +6,8 @@ import re
 
 import pytest
 
+from homeassistant.generated.languages import LANGUAGES
+
 COMPONENT_DIR = Path(__file__).parent.parent / "custom_components" / "concept2"
 STRINGS = json.loads((COMPONENT_DIR / "strings.json").read_text(encoding="utf-8"))
 TRANSLATION_FILES = sorted((COMPONENT_DIR / "translations").glob("*.json"))
@@ -44,3 +46,9 @@ def test_translation_keeps_placeholders(path: Path) -> None:
         assert set(PLACEHOLDER.findall(translated[key])) == set(
             PLACEHOLDER.findall(source)
         ), key
+
+
+@pytest.mark.parametrize("path", TRANSLATION_FILES, ids=lambda p: p.name)
+def test_translation_file_is_a_home_assistant_language(path: Path) -> None:
+    """Home Assistant loads a translation only when its file name is a language it offers."""
+    assert path.stem in LANGUAGES, f"{path.stem} is not a Home Assistant language"
