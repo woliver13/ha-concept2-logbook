@@ -1,0 +1,41 @@
+# Concept2 Logbook: phone glance card
+#
+# Two large tiles for days since your last workout and your last distance,
+# and a nudge that shows only after more than 3 days without a row.
+# Built-in cards only. The colors come from your theme, so it works in
+# light and dark mode. Tap a tile to see its details and history.
+#
+# The entity IDs are the defaults for a new install. If you renamed the
+# Concept2 Logbook device, use your own IDs instead (see Settings → Devices &
+# services → Concept2 Logbook → Entities).
+#
+# Paste this into a dashboard card's code editor.
+type: vertical-stack
+cards:
+  - type: conditional
+    conditions:
+      - condition: numeric_state
+        entity: sensor.concept2_logbook_days_since_last_workout
+        above: 3
+    card:
+      type: markdown
+      content: >-
+        **Time to row.** It's been
+        {{ states('sensor.concept2_logbook_days_since_last_workout') }}
+        days since your last workout.
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.concept2_logbook_days_since_last_workout
+        name: Days since last row
+        icon: mdi:rowing
+        tap_action:
+          action: more-info
+      - type: tile
+        entity: sensor.concept2_logbook_last_workout_distance
+        name: Last distance
+        icon: mdi:map-marker-distance
+        tap_action:
+          action: more-info
