@@ -1,6 +1,7 @@
 """Tests for the Concept2 Logbook diagnostics download."""
 
 import json
+from typing import Any
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.core import HomeAssistant
@@ -12,6 +13,16 @@ REQUEST_PATH = "custom_components.concept2.api.Concept2ApiClient._request"
 RESULT_PATH = "custom_components.concept2.api.Concept2ApiClient.async_get_recent_rower_results"
 
 TOKEN = "existing-token"
+
+
+def _leaf_values(value: Any) -> list[Any]:
+    """Every scalar value in a nested dict or list."""
+    if isinstance(value, dict):
+        return [leaf for item in value.values() for leaf in _leaf_values(item)]
+    if isinstance(value, (list, tuple)):
+        return [leaf for item in value for leaf in _leaf_values(item)]
+    return [value]
+
 
 PAYLOAD = {
     "data": [
@@ -65,10 +76,13 @@ async def test_diagnostics_has_state_and_raw_response_without_the_token(
 
     dumped = json.dumps(diagnostics, default=str)
     assert TOKEN not in dumped
-    assert "12345" not in dumped
     assert "door code" not in dumped
-    assert "151" not in dumped
-    assert "173" not in dumped
+    # Check whole values, not substrings: the entry's random id and its timestamps can
+    # contain these digits by chance, which made a substring check fail now and then.
+    leaves = set(_leaf_values(diagnostics))
+    for personal in (12345, 151, 173):
+        assert personal not in leaves
+        assert str(personal) not in leaves
     assert diagnostics["last_raw_response"]["data"][0]["workout"]["splits"][0]["distance"] == 867
     assert diagnostics["entry"]["data"]["access_token"] == "**REDACTED**"
 
