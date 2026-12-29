@@ -18,8 +18,10 @@ to a PM5 monitor over Bluetooth for real-time, in-progress workout data.
   never fire.
 - Only considers indoor **rower** results — bike and SkiErg entries in your logbook are ignored
   so they don't affect these sensors.
-- Your access token is entered through Home Assistant's own setup UI and stored in HA's
-  encrypted config entry storage. It is never written to YAML, logs, or this repo.
+- Your access token is entered through Home Assistant's own setup UI, in a masked password
+  field, and stored in Home Assistant's config entry storage (`.storage/core.config_entries`).
+  That storage is not encrypted, so protect your Home Assistant configuration directory and
+  backups. The token is never written to YAML, logs, or this repo.
 
 ### Entities
 
