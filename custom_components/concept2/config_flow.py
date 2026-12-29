@@ -11,6 +11,11 @@ from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFl
 from homeassistant.const import CONF_ACCESS_TOKEN
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import FlowResult
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import Concept2ApiClient, Concept2ApiError, Concept2AuthError, Concept2ConnectionError
 from .const import (
@@ -24,14 +29,17 @@ from .const import (
     MIN_POLL_INTERVAL_MINUTES,
 )
 
-STEP_TOKEN_DATA_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_TOKEN): str})
+# A password-type selector so Home Assistant treats the token as a secret and masks it in the UI.
+TOKEN_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
+STEP_TOKEN_DATA_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_TOKEN): TOKEN_SELECTOR})
 
 
 def _options_schema(entry: ConfigEntry) -> vol.Schema:
     """Build the options-flow schema, defaulting the schedule fields to the entry's current values."""
     return vol.Schema(
         {
-            vol.Required(CONF_ACCESS_TOKEN): str,
+            vol.Required(CONF_ACCESS_TOKEN): TOKEN_SELECTOR,
             vol.Optional(
                 CONF_REFRESH_HOUR,
                 default=entry.options.get(CONF_REFRESH_HOUR, DEFAULT_REFRESH_HOUR),

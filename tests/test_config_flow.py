@@ -81,3 +81,20 @@ async def test_user_flow_duplicate_account(hass: HomeAssistant, mock_config_entr
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+
+
+def test_token_fields_are_password_selectors(mock_config_entry) -> None:
+    """The setup, reauth and options forms declare the access token as a password field."""
+    from homeassistant.helpers.selector import TextSelector, TextSelectorType
+
+    from custom_components.concept2.config_flow import (
+        STEP_TOKEN_DATA_SCHEMA,
+        _options_schema,
+    )
+
+    for schema in (STEP_TOKEN_DATA_SCHEMA, _options_schema(mock_config_entry)):
+        validator = next(
+            value for key, value in schema.schema.items() if key == CONF_ACCESS_TOKEN
+        )
+        assert isinstance(validator, TextSelector)
+        assert validator.config["type"] == TextSelectorType.PASSWORD
